@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JTB-pgm｜フレーベル館 AI絵本メーカー デモ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><b>JTB 東京着地型探究プログラム</b><small>関係者公開デモ / GitHub Pages版</small></div><nav><a href="#froebel">フレーベル館</a><a href="#estimate">見積り</a><a href="#gallery">作品展示</a><a href="#apply">申込導線</a></nav></header>
+<section class="hero"><div><p class="eyebrow">Froebel-Kan Program Demo</p><h1>AI Picture Book Maker<br><span>〜AI絵本メーカー〜</span></h1><p>読書・表現・情報モラルを一体で学ぶ「AI×絵本」探究プログラム。企業選択、受講人数、概算見積、JTB送信用データ、生徒作品展示までを実装した公開用デモです。</p><a class="btn red" href="#gallery">生徒作品を見る</a><a class="btn" href="#estimate">概算見積りへ</a></div><img src="assets/ai_picture_book_ver1.jpg" alt="AI絵本メーカー"></section>
+<section class="cards"><article><b>対象</b><h3>小学校高学年・中学校・特別支援学校</h3><p>話したいこと、表現したいことをAIが創作支援。</p></article><article><b>学習価値</b><h3>読書・表現・情報モラル・著作権</h3><p>単なるAI体験ではなく、作品化・発表・振り返りまで設計。</p></article><article><b>成果物</b><h3>デジタル絵本・振り返りシート</h3><p>校内展示、地域展示、読み聞かせ、外部発信に展開。</p></article></section>
+<section id="froebel" class="blue"><div class="title"><p>Demo Corner</p><h2>フレーベル館のプログラムデモコーナー</h2></div><div class="two"><img src="assets/froebel_classroom.jpg" alt="授業イメージ"><div><h3>プランA｜小中学生向け 90分</h3><ul><li>導入15分：AIの仕組み・情報モラル</li><li>設計25分：登場人物・舞台・起承転結</li><li>制作30分：文章・画像生成とプロンプト改善</li><li>共有20分：発表・相互評価・振り返り</li></ul><h3>プランB｜中高生向け 90分×2コマ</h3><ul><li>AIの嘘・偏見・権利理解</li><li>未来物語設計、社会実装アイデア、作品講評</li></ul></div></div></section>
+<section id="estimate"><div class="title"><p>Estimate</p><h2>概算見積り・JTB送信用データ</h2></div>
+<div class="estimate"><form id="form">
+<label>学校名<input name="school" value="星野市立星野小学校"></label>
+<label>地域<input name="region" value="東京都"></label>
+<label>実施日<input type="date" name="date"></label>
+<label>プログラム<select name="program"><option value="6800">小中学生90分｜6,800円/人</option><option value="9800">中高生180分｜9,800円/人</option></select></label>
+<label>受講生徒数<input name="students" type="number" value="80"></label>
+<label>教員数<input name="teachers" type="number" value="5"></label>
+<button type="button" class="btn red" onclick="calc()">見積り更新</button>
+</form><aside><h3>概算結果</h3><div id="result"></div><button class="btn" onclick="copyJson()">JSONコピー</button><pre id="json"></pre></aside></div></section>
+<section id="gallery"><div class="title"><p>Student Works</p><h2>生徒作品を想定した展示コーナー</h2><p>学校別・地域別に作品を閲覧できます。本番では作品URL、購入・決済URL、JTB指定サイト、公開範囲を差し替えます。</p></div><div class="controls"><input id="q" placeholder="学校名・作品名で検索" oninput="render()"><select id="filter" onchange="render()"><option value="all">全地域</option><option value="tokyo">東京</option><option value="kanagawa">神奈川</option><option value="nagano">長野</option><option value="special">特別支援</option></select></div><div class="grid" id="grid"></div></section>
+<section id="apply" class="apply"><div><p class="eyebrow">Official Application</p><h2>正式申込はJTB指定サイトへ</h2><p>このデモでは、条件整理と概算見積り、作品閲覧までを実施。正式申込・契約・決済はJTB指定サイトへ送客します。</p></div><a class="btn red" href="https://c7313y-rgb.github.io/JTB-pgm/" target="_blank">JTB指定サイトへ</a></section>
+<footer>© Demo for stakeholder review. GitHub Pages static site.</footer><script src="app.js"></script></body></html>
